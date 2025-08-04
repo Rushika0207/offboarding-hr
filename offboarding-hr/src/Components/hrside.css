@@ -1,0 +1,612 @@
+/* Container and Header */
+.hr-container {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 20px;
+  background-color: #f5f9ff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.hr-header {
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  color: #003e80;
+  margin-bottom: 30px;
+}
+
+/* Tabs */
+.tab-bar {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.tab-bar button {
+  padding: 10px 20px;
+  background-color: white;
+  color: #003e80;
+  font-weight: 600;
+  border: 2px solid #003e80;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.tab-bar button.active,
+.tab-bar button:hover {
+  background-color: #003e80;
+  color: white;
+}
+
+/* Search and Filter Section */
+.search-actions-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.search-container {
+  flex: 0 1 700px; /* shrink if needed, max width 300px */
+}
+
+
+/* Input with icon */
+.search-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.search-input-wrapper input[type="text"] {
+  width: 100%;
+  padding: 10px 12px 10px 36px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.search-icon-inside {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  color: #003e80;
+  font-size: 14px;
+}
+
+/* Actions */
+.search-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-bar-actions button {
+  padding: 10px 14px;
+  font-size: 14px;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.clear-btn {
+  background-color: #888;
+}
+
+.delete-selected-btn {
+  background-color: #b40000;
+}
+
+.search-bar-actions button:hover {
+  opacity: 0.9;
+}
+
+/* Dropdown */
+.status-dropdown {
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: white;
+  color: #003e80;
+  cursor: pointer;
+  min-width: 150px;
+}
+
+.status-dropdown:focus {
+  outline: none;
+  border-color: #0055aa;
+  box-shadow: 0 0 5px rgba(0, 85, 170, 0.3);
+}
+
+/* Table */
+.offboarding-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.offboarding-table th,
+.offboarding-table td {
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+.offboarding-table th {
+  background-color: #e6f0ff;
+  color: #003e80;
+}
+
+/* Row Buttons */
+.approve,
+.reject,
+.view-btn,
+.delete-btn {
+  margin: 2px;
+  padding: 5px 10px;
+  font-size: 13px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  color: white;
+}
+
+.approve { background-color: #4caf50; }
+.reject { background-color: #f44336; }
+.view-btn { background-color: #2196f3; }
+.delete-btn { background-color: #9e9e9e; }
+
+.approve:hover { background-color: #45a049; }
+.reject:hover { background-color: #d32f2f; }
+.view-btn:hover { background-color: #1976d2; }
+.delete-btn:hover { background-color: #7b7b7b; }
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* --- Modal Overlay --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* dim background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999; /* on top of all elements */
+  backdrop-filter: blur(2px);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* --- Modal Card --- */
+.modal-card {
+  background: #fff;
+  width: 500px;
+  max-height: 80vh;
+  padding: 20px 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  overflow-y: auto;
+  animation: slideDown 0.3s ease-in-out;
+  position: relative;
+}
+
+/* Close Button */
+.close-card-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+  color: #666;
+  transition: color 0.2s ease;
+}
+.close-card-btn:hover {
+  color: #b40000;
+}
+
+/* Heading */
+.modal-card h2 {
+  margin-top: 0;
+  color: #003e80;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+/* Detail Rows */
+.leave-detail .detail-row {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+.leave-detail strong {
+  color: #003e80;
+}
+
+/* Scrollbar styling for modal content */
+.modal-card::-webkit-scrollbar {
+  width: 6px;
+}
+.modal-card::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+.modal-card::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+
+/* Schedule & Summary */
+.result-card,
+.schedule-form {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.result-card p {
+  margin: 8px 0;
+  font-size: 15px;
+}
+
+.schedule-form label {
+  display: block;
+  font-weight: 600;
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+.schedule-form input {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+/* === Container === */
+.interview-scheduler {
+  max-width: 900px;
+  margin: 10px auto;
+  padding: 30px;
+  background: #f8fbff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* === Heading === */
+.interview-scheduler h2 {
+  text-align: center;
+  font-size: 26px;
+  font-weight: bold;
+  color: #003e80;
+  margin-bottom: 25px;
+}
+
+/* === Search Bar === */
+.search-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.search-bar input[type="text"] {
+  width: 280px;
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border 0.2s;
+}
+
+.search-bar input[type="text"]:focus {
+  border-color: #003e80;
+  outline: none;
+}
+
+.search-bar button {
+  padding: 10px 16px;
+  font-size: 14px;
+  background: #003e80;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-bar button:hover {
+  background: #0051b3;
+}
+
+/* === Employee Card === */
+.result-card {
+  background: #ffffff;
+  padding: 20px;
+  border: 1px solid #e3e3e3;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 25px;
+}
+
+.result-card p {
+  font-size: 15px;
+  color: #333;
+  margin: 5px 0;
+}
+
+/* === Schedule Form === */
+.schedule-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.schedule-form label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #003e80;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.schedule-form input,
+.schedule-form select,
+.schedule-form textarea {
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  transition: border 0.2s;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box; 
+}
+
+.schedule-form input:focus,
+.schedule-form select:focus,
+.schedule-form textarea:focus {
+  border-color: #003e80;
+  outline: none;
+}
+
+.schedule-form textarea {
+  resize: none;
+  min-height: 80px;
+}
+
+/* === Submit Button === */
+.schedule-form button[type="submit"] {
+  background: #003e80;
+  color: white;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
+}
+
+.schedule-form button[type="submit"]:hover {
+  background: #0051b3;
+}
+
+/* === Error Message === */
+.interview-scheduler p[style*="color: red"] {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* === Responsive === */
+@media (max-width: 600px) {
+  .search-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-bar input[type="text"] {
+    width: 100%;
+  }
+
+  .search-bar button {
+    width: 100%;
+  }
+}
+
+/* Exit Summary Container */
+.exit-summary {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 20px 30px;
+  background: #ffffff;
+  border: 1px solid #d4e2f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 62, 128, 0.08);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Container */
+.exit-summary {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Heading */
+.exit-summary .panel-heading {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: #003e80;
+  margin-bottom: 25px;
+}
+
+/* Search Bar */
+.exit-summary .search-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.exit-summary .search-bar input[type="text"] {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.exit-summary .search-bar button {
+  padding: 10px 16px;
+  background-color: #003e80;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.exit-summary .search-bar button:hover {
+  background-color: #0055aa;
+}
+
+/* Form Section */
+.exit-summary .form-section {
+  margin-top: 20px;
+}
+
+.exit-summary .form-section label {
+  display: block;
+  font-weight: 600;
+  margin: 15px 0 5px;
+  color: #333;
+}
+
+.exit-summary .form-section input[type="text"],
+.exit-summary .form-section textarea {
+width: calc(100% - 30px); /* reduce width so it doesn't touch edges */
+  margin-left: 10px;     padding: 10px 14px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  resize: none;
+}
+
+.exit-summary .form-section textarea {
+  min-height: 80px;
+}
+
+/* Submit Button */
+.exit-summary .form-section button {
+  margin-top: 20px;
+  padding: 12px 20px;
+  background-color: #003e80;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.exit-summary .form-section button:hover {
+  background-color: #0055aa;
+}
+
+/* Success & Error Messages */
+.success-msg {
+  margin-top: 20px;
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+.error-msg {
+  margin-top: 20px;
+  color: #b71c1c;
+  font-weight: bold;
+}
+
+/* Result card styles */
+.result-card {
+  background: #f5f9ff;
+  border: 1px solid #c2d6ec;
+  border-radius: 10px;
+  padding: 25px;
+  margin-top: 10px;
+}
+
+.result-card p {
+  margin: 10px 0;
+  font-size: 15px;
+  color: #333;
+}
+
+.result-card p strong {
+  width: 160px;
+  display: inline-block;
+  color: #003e80;
+}
+.approve-btn {
+  background-color: #28a745;
+  color: white;
+  padding: 5px 10px;
+  margin-right: 5px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.reject-btn {
+  background-color: #dc3545;
+  color: white;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
